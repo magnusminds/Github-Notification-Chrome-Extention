@@ -1,4 +1,4 @@
-# GitHub Notifier
+# GitHub Notifier: Chrome extension for GitHub notifications
 
 A Chrome (Manifest V3) browser extension that shows your GitHub notifications in a **hover popover** directly on the bell icon — matching GitHub's native popover style.
 
@@ -24,21 +24,16 @@ A Chrome (Manifest V3) browser extension that shows your GitHub notifications in
 
 ## Installation
 
-### 1. Generate icons
+Clone this repository. The icons are included; run `npm install sharp && node generate-icons.js` only if you change `icon-source.png`.
 
-```bash
-npm install sharp
-node generate-icons.js
-```
-
-### 2. Load the extension in Chrome
+### 1. Load the extension in Chrome
 
 1. Open `chrome://extensions`
 2. Enable **Developer mode** (top-right toggle)
 3. Click **Load unpacked**
-4. Select the `Github-Notifier` folder
+4. Select the cloned repository folder
 
-### 3. Pick how it reads your notifications
+### 2. Pick how it reads your notifications
 
 The extension works in **two modes**:
 
@@ -105,3 +100,9 @@ In **API mode**, the token is stored in `chrome.storage.sync` (encrypted by Chro
 - **Turbo navigation**: The `MutationObserver` in `content.js` re-injects the badge when GitHub swaps the header during client-side navigation.
 - **Desktop alerts**: off by default. Each poll diffs the current thread ids against a `seenIds` baseline in `chrome.storage.local`; only genuinely new ids fire a notification. The first poll just records the baseline (so it never dumps the whole inbox), and the baseline advances every poll even while alerts are off — so enabling the toggle never replays a backlog. The notification's id is its click-through URL, so clicking opens the thread. A burst of >1 new item collapses into one summary alert.
 - **Session-mode parsing**: `offscreen.js` extracts notifications from the page HTML in an href-driven way — repo, type and URL come from each notification's own link, so it tolerates GitHub's CSS/class renames. Mark-as-read / unsubscribe in session mode work by *replaying the page's own forms* (with their real `authenticity_token`) rather than calling private endpoints. If GitHub changes that markup, those actions degrade gracefully (the item simply isn't removed) and log a `[GHN]` warning to the service-worker console.
+
+## About MagnusMinds
+
+Built by [MagnusMinds IT Solution](https://github.com/magnusminds), a software engineering company working with .NET, Azure, AI and cloud technologies.
+
+[JavaScript development](https://www.magnusminds.net/javascript-development) · [Contact us](https://www.magnusminds.net/contact-us)
