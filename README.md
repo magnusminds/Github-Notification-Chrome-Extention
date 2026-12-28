@@ -105,4 +105,4 @@ In **API mode**, the token is stored in `chrome.storage.sync` (encrypted by Chro
 
 Built by [MagnusMinds IT Solution](https://github.com/magnusminds), a software engineering company working with .NET, Azure, AI and cloud technologies.
 
-[JavaScript development](https://www.magnusminds.net/javascript-development) · [Contact us](https://www.magnusminds.net/contact-us)
+[JavaScript development](https://www.magnusminds.net/javascript-development) · [Case studies](https://www.magnusminds.net/case-studies) · [Contact us](https://www.magnusminds.net/contact-us)
